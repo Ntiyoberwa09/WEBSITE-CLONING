@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MINEDUC </title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+
+    /* ==============================
+       RESET & BASE
+    ============================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+   :root {
+  --navy:       #ffffff;       /* header background = WHITE */
+  --navy-dark:  #003580;       /* utility bar = dark blue */
+  --navy-mid:   #eceff4;
+  --gold:       #e8a020;
+  --gold-light: #f5c153;
+  --white:      #ffffff;
+  --off-white:  #f4f6f9;
+  --gray:       #e2e8f0;
+  --gray-mid:   #cbd5e0;
+  --text:       #1a202c;
+  --text-soft:  #4a5568;
+  --text-muted: #718096;
+  --nav-text:   #4a5568;       /* gray nav links */
+  --nav-hover:  #003580;       /* blue on hover */
+  --border:     #e2e8f0;
+}
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      font-size: 15px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==============================
+       TOP UTILITY BAR
+    ============================== */
+    .utility-bar {
+  background: #003580;         /* dark blue utility bar */
+  font-size: 12.5px;
+  padding: 6px 0;
+  color: rgba(255,255,255,0.85);
+}
+.utility-bar a {
+  color: rgba(255,255,255,0.80);
+  transition: var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+    .utility-bar a:hover { color: var(--gold-light); }
+    .util-left  { display: flex; align-items: center; gap: 14px; }
+    .util-right { display: flex; align-items: center; gap: 18px; }
+    .util-sep   { color: rgba(236, 234, 234, 0.947); }
+
+    /* Language dropdown */
+    .lang-wrap { position: relative; }
+    .lang-wrap > a { gap: 4px; }
+    .lang-wrap > a i { font-size: 10px; }
+    .lang-drop {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-width: 110px;
+      box-shadow: var(--shadow);
+      z-index: 200;
+    }
+    .lang-drop a {
+      display: block;
+      color: var(--text);
+      padding: 7px 14px;
+      font-size: 12.5px;
+    }
+    .lang-drop a:hover { background: var(--off-white); color: var(--navy); }
+    .lang-wrap:hover .lang-drop { display: block; }
+
+    /* ==============================
+       HEADER / NAV
+    ============================== */
+    .site-header {
+  background: #ffffff;         /* white background */
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);  /* soft shadow */
+  transition: background 0.3s ease;
+  border-bottom: 1px solid #e2e8f0;            /* subtle bottom border */
+}
+.site-header.shrunk {
+  background: #ffffff;         /* stays white when scrolled */
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    /* Logo */
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      margin-right: auto;
+    }
+    .site-logo img { height: 54px; }
+    .logo-label { display: flex; flex-direction: column; }
+    .logo-label strong {
+  font-family: var(--ff-head);
+  font-size: 1.35rem;
+  color: #003580;              /* dark blue logo text */
+  line-height: 1;
+}
+.logo-label small {
+  font-size: 11px;
+  color: #718096;              /* muted gray subtitle */
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+    
+    .logo-label small {
+      font-size: 11px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Main nav */
+    .main-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+   .main-nav ul li a {
+  color: #4a5568;              /* gray text by default */
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: var(--radius);
+  transition: var(--ease);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a.active,
+.main-nav ul li a:focus {
+  background: transparent;     /* no background fill */
+  color: #003580;              /* blue when hovered, clicked or active */
+  border-bottom: 2px solid #003580;  /* blue underline */
+}
+
+    /* Search icon */
+    .nav-search {
+  margin-left: 14px;
+  color: #4a5568;              /* gray to match nav */
+  font-size: 17px;
+  cursor: pointer;
+  padding: 6px;
+  transition: var(--ease);
+}
+.nav-search:hover { color: #003580; }
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: #4a5568;              /* gray hamburger icon */
+  font-size: 22px;
+  cursor: pointer;
+  margin-left: 14px;
+}
+    /* Search bar (hidden by default) */
+    .search-bar {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      background: var(--navy-dark);
+      padding: 14px 24px;
+      z-index: 998;
+    }
+    .search-bar.open { display: flex; }
+    .search-bar input {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      border-radius: var(--radius) 0 0 var(--radius);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar button {
+      background: var(--gold);
+      border: none;
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 22px;
+      cursor: pointer;
+      margin-left: 14px;
+    }
+
+    /* Mobile nav */
+    .mobile-nav-wrap {
+      background: var(--navy-dark);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s ease;
+    }
+    .mobile-nav-wrap.open { max-height: 500px; }
+    .mobile-nav-wrap ul { padding: 10px 24px 18px; }
+    .mobile-nav-wrap ul li a {
+      display: block;
+      color: rgba(255,255,255,0.82);
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--ease);
+    }
+    .mobile-nav-wrap ul li a:hover { color: var(--gold-light); padding-left: 6px; }
+
+    /* ==============================
+       HERO / SLIDER
+    ============================== */
+    .hero {
+      position: relative;
+      height: 500px;
+      overflow: hidden;
+      background: var(--navy-dark);
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://www.mineduc.gov.rw/fileadmin/_processed_/f/c/csm_HOME_HEADER_7f03bd1b78.jpg');
+      background-size: cover;
+      background-position: center top;
+    }
+    .hero-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: transparent;
+        to right
+        rgba(0,32,96,0.82) 0%,
+        rgba(0,53,128,0.65) 55%,
+        rgba(0,32,96,0.25) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 24px;
+      max-width: 640px;
+      margin: 0 auto 0 calc((100vw - 1200px) / 2 + 24px);
+    }
+    @media (max-width: 1248px) { .hero-content { margin-left: 24px; } }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+    .hero-content h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 500px;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      transition: var(--ease);
+      box-shadow: 0 4px 14px rgba(232,160,32,0.45);
+      width: fit-content;
+    }
+    .hero-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232,160,32,0.55);
+    }
+
+    /* ==============================
+       SECTION TITLES
+    ============================== */
+    .sec-title {
+      font-family: var(--ff-head);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--text);
+      margin-bottom: 34px;
+      padding-bottom: 12px;
+      position: relative;
+    }
+    .sec-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .sec-title.center { text-align: center; }
+    .sec-title.center::after { left: 50%; transform: translateX(-50%); }
+
+    /* ==============================
+       EDUCATION PROGRAMS
+    ============================== */
+    .programs {
+      padding: 70px 0;
+      background: var(--off-white);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .prog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--ease);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+    .prog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .prog-card-img {
+      height: 185px;
+      overflow: hidden;
+      background: var(--navy);
+      position: relative;
+    }
+    .prog-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .prog-card:hover .prog-card-img img { transform: scale(1.06); }
+    .prog-card-img .prog-icon {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      width: 46px; height: 46px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+    .prog-card-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .prog-card-body h3 {
+      font-family: var(--ff-head);
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .prog-card-body p {
+      font-size: 13.5px;
+      color: var(--text-soft);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+    .link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a202c;              /* black text */
+  transition: var(--ease);
+}
+.link-arrow:hover {
+  color: #003580;              /* turns blue on hover */
+  gap: 10px;
+}
+   .btn-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #003580;         /* solid blue background */
+  border: 2px solid #003580;   /* blue border */
+  color: #ffffff;              /* white text */
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 11px 28px;
+  border-radius: var(--radius);
+  transition: var(--ease);
+}
+.btn-explore:hover {
+  background: #e8a020;         /* turns gold on hover */
+  border-color: #e8a020;
+  color: #ffffff;
+}
+    /* ==============================
+       LATEST UPDATES
+    ============================== */
+    .updates {
+      padding: 70px 0;
+      background: var(--white);
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .news-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: var(--ease);
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+    }
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .news-thumb {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .news-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .news-card:hover .news-thumb img { transform: scale(1.06); }
+    .news-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 36px;
+    }
+    .news-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .news-date i { color: var(--gold); }
+    .news-body h3 {
+      font-family: var(--ff-head);
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .news-body p {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    /* ==============================
+       AFFILIATED AGENCIES
+    ============================== */
+    .agencies {
+      padding: 70px 0;
+      background: var(--off-white);
+    }
+    .agencies-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .agency-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      width: calc(14.28% - 18px);
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--ease);
+    }
+    .agency-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--navy);
+    }
+    .agency-card .ag-logo {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .agency-card .ag-logo img {
+      max-height: 52px;
+      max-width: 90px;
+      object-fit: contain;
+    }
+    .agency-card hr {
+      width: 30px;
+      border: none;
+      border-top: 2px solid var(--gray-mid);
+    }
+    .agency-card .ag-abbr {
+      font-family: var(--ff-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .agency-card .ag-name {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+    .agency-card a.ag-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: auto;
+      transition: var(--ease);
+    }
+    .agency-card a.ag-link:hover { color: var(--gold); gap: 7px; }
+
+    /* ==============================
+   CONNECT WITH US + MAP
+============================== */
+.connect {
+  padding: 0;
+  background: #f4f6f9;
+}
+.connect-wrapper {
+  display: flex;
+  min-height: 420px;
+}
+
+/* LEFT side — connect info */
+.connect-panel {
+  width: 40%;
+  background: #003580;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+.connect-panel h2 {
+  font-family: var(--ff-head);
+  font-size: 1.7rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.connect-panel p {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.connect-panel .connect-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.connect-panel .connect-info a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+  transition: var(--ease);
+}
+.connect-panel .connect-info a:hover { color: var(--gold-light); }
+.connect-panel .connect-info a i {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--gold-light);
+  flex-shrink: 0;
+}
+.connect-panel .connect-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.connect-panel .connect-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.88);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  transition: var(--ease);
+}
+.connect-panel .connect-links a:hover {
+  background: rgba(255,255,255,0.2);
+  color: #ffffff;
+}
+.connect-panel .connect-links a.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #ffffff;
+}
+.connect-panel .connect-links a.btn-gold:hover {
+  background: var(--gold-light);
+}
+
+/* RIGHT side — map */
+.connect-map {
+  width: 60%;
+  min-height: 420px;
+  position: relative;
+}
+.connect-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .connect-wrapper {
+    flex-direction: column;
+  }
+  .connect-panel,
+  .connect-map {
+    width: 100%;
+  }
+  .connect-map {
+    min-height: 300px;
+  }
+  .connect-map iframe {
+    min-height: 300px;
+  }
+}
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    .site-footer {
+  background: #ffffff;        /* plain white like the real site */
+  color: #4a5568;
+  padding: 30px 0 0;
+  border-top: 1px solid #e2e8f0;   /* subtle gray divider */
+}
+    .footer-bottom {
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      transition: var(--ease);
+    }
+    .back-top:hover { color: var(--white); }
+
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 1024px) {
+      .programs-grid,
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .agency-card { width: calc(33.33% - 16px); }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav, .nav-search { display: none; }
+      .hamburger { display: block; }
+      .programs-grid,
+      .news-grid { grid-template-columns: 1fr; }
+      .agency-card { width: calc(50% - 12px); }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero { height: 420px; }
+      .connect .container { flex-direction: column; }
+      .util-right { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .agency-card { width: 100%; min-width: unset; }
+      .hero { height: 360px; }
+    }
+
+  </style>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+
+    <!-- Logo -->
+    <div class="site-logo">
+      <img src="https://www.mineduc.gov.rw/fileadmin/ministry/resources/public/images/Coat_of_arms_of_Rwanda.svg"
+           alt="Rwanda Coat of Arms"
+           onerror="this.src='https://www.mineduc.gov.rw/fileadmin/gov/resources/public/images/Coat_04.png'"/>
+      <div class="logo-label">
+        <strong>MINEDUC</strong>
+        <small>Ministry of Education</small>
+      </div>
+    </div>
+
+    <!-- Main nav -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Mandate</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Updates</a></li>
+        <li><a href="#">Publications</a></li>
+        <li><a href="#">Schools Directory</a></li>
+
+        <!-- Separator -->
+        <li class="nav-sep">|</li>
+
+        <!-- Language dropdown -->
+        <li class="lang-wrap">
+          <a href="#">English <i class="fas fa-chevron-down"></i></a>
+          <div class="lang-drop">
+            <a href="#">English</a>
+            <a href="#">Kinyarwanda</a>
+          </div>
+        </li>
+
+        <!-- GOV.RW -->
+        <li>
+          <a href="https://www.gov.rw" target="_blank">
+            GOV.RW <i class="fas fa-external-link-alt" style="font-size:10px;"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav-wrap" id="mobileNav">
+    <ul>
+      <li><a href="#">HOME</a></li>
+      <li><a href="#">ABOUT</a></li>
+      <li><a href="#">MANDATE</a></li>
+      <li><a href="#">SERVICES</a></li>
+      <li><a href="#">UPDATES</a></li>
+      <li><a href="#">PUBLICATIONS</a></li>
+      <li><a href="#">SCHOOLS DIRECTORY</a></li>
+      <li><a href="#">English</a></li>
+      <li><a href="https://www.gov.rw" target="_blank">GOV.RW</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===========================
+     HERO BANNER
+=========================== -->
+<section class="hero">
+  <div class="hero-slide"></div>
+  <div class="hero-content">
+    
+    <h1>MINEDUC</h1>
+    <p>Ministry of Education</p>
+    
+  </div>
+</section>
+
+<!-- ===========================
+     EDUCATION PROGRAMS
+=========================== -->
+<section class="programs" id="programs">
+  <div class="container">
+    <h2 class="sec-title">Education Programs</h2>
+    <div class="programs-grid">
+
+      <!-- Basic Education -->
+      <div class="prog-card">
+        <div class="prog-card-img">
+          <img src="https://www.mineduc.gov.rw/fileadmin/_processed_/f/c/csm_HOME_HEADER_7f03bd1b78.jpg"
+               alt="Basic Education"
+               onerror="this.style.display='none'"/>
+          <div class="prog-icon"><i class="fas fa-school"></i></div>
+        </div>
+        <div class="prog-card-body">
+          <h3>Basic Education</h3>
+          <p>The Basic Education (BE) sub-sector is composed of Pre-primary, Primary, and Secondary education levels. In addition, there is non-formal education…</p>
+          <a href="#" class="link-arrow">Read more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- TVET -->
+      <div class="prog-card">
+        <div class="prog-card-img">
+          <img src="https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Logos/RTBLogo.jpeg"
+               alt="TVET"
+               style="object-position: center; background:#003580;"
+               onerror="this.style.display='none'"/>
+          <div class="prog-icon"><i class="fas fa-tools"></i></div>
+        </div>
+        <div class="prog-card-body">
+          <h3>Technical and Vocational Training</h3>
+          <p>TVET has emerged as one of the most effective human resource development strategies that Rwanda has embraced in order to train and modernize the workforce…</p>
+          <a href="#" class="link-arrow">Read more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Higher Learning -->
+      <div class="prog-card">
+        <div class="prog-card-img">
+          <img src="https://www.mineduc.gov.rw/fileadmin/mineduc/resources/public/images/UR_LOGO.png"
+               alt="Higher Learning"
+               style="object-fit: contain; padding: 20px; background:#f4f6f9;"
+               onerror="this.style.display='none'"/>
+          <div class="prog-icon"><i class="fas fa-university"></i></div>
+        </div>
+        <div class="prog-card-body">
+          <h3>Higher Learning Institutions</h3>
+          <p>The Government of Rwanda (GoR) has prioritised the building of a robust and functional higher education sector to drive national development…</p>
+          <a href="#" class="link-arrow">Read more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+    <div class="explore-wrap">
+      <a href="#" class="btn-explore">Explore More <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     LATEST UPDATES
+=========================== -->
+<section class="updates" id="updates">
+  <div class="container">
+    <h2 class="sec-title">Latest Updates</h2>
+    <div class="news-grid">
+
+      <div class="news-card">
+        <div class="news-thumb">
+          <img src="https://www.mineduc.gov.rw/fileadmin/_processed_/7/3/csm_55117448915_2e9010c288_6k_559fedb412.jpg"
+               alt="Africa CDC news"
+               onerror="this.parentElement.innerHTML='<div class=news-thumb-placeholder><i class=fas fa-newspaper></i></div>'"/>
+        </div>
+        <div class="news-body">
+          <span class="news-date"><i class="fas fa-calendar-alt"></i> Thursday, 26 February, 2026</span>
+          <h3>Africa CDC launches East Africa regional capability network to strengthen health workforce and local health product manufacturing</h3>
+          <p>From 25–26 February 2026, leaders from government, academia, industry, and development partners convened in Kigali for the inaugural Regional…</p>
+          <a href="#" class="link-arrow">Read more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb">
+          <img src="https://www.mineduc.gov.rw/fileadmin/_processed_/6/a/csm_WP5A0138_0b109cf45d.jpg"
+               alt="Monetary Policy Challenge"
+               onerror="this.parentElement.innerHTML='<div class=news-thumb-placeholder><i class=fas fa-newspaper></i></div>'"/>
+        </div>
+        <div class="news-body">
+          <span class="news-date"><i class="fas fa-calendar-alt"></i> Wednesday, 25 February, 2026</span>
+          <h3>Minister of State for Education, Claudette Irere joins participants at the closing of the Sixth Edition of the Monetary Policy Challenge</h3>
+          <p>Minister of State for Education, Claudette Irere joins participants at the closing of the Sixth Edition of the Monetary Policy Challenge, celebrating…</p>
+          <a href="#" class="link-arrow">Read more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-thumb">
+          <img src="https://www.mineduc.gov.rw/fileadmin/_processed_/f/2/csm_GLC_e0f41ac033.jpg"
+               alt="Global Conference"
+               onerror="this.parentElement.innerHTML='<div class=news-thumb-placeholder><i class=fas fa-newspaper></i></div>'"/>
+        </div>
+        <div class="news-body">
+          <span class="news-date"><i class="fas fa-calendar-alt"></i> Saturday, 21 February, 2026</span>
+          <h3>Global Conference in Rwanda Focuses on Education, Health, and Sustainable Learning</h3>
+          <p>From 19–21 February 2026, Rwanda hosted the Global Learning Conference in Africa, bringing together educators, policymakers, thought leaders…</p>
+          <a href="#" class="link-arrow">Read more <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+    <div class="explore-wrap">
+      <a href="#" class="btn-explore">Explore More <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     AFFILIATED AGENCIES
+=========================== -->
+<section class="agencies" id="agencies">
+  <div class="container">
+    <h2 class="sec-title center">Affiliated Agencies</h2>
+    <div class="agencies-row">
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Logos/REB_NEW_LOGO__1_.jpg" alt="REB"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">REB</span>
+        <span class="ag-name">Rwanda Basic Education</span>
+        <a href="https://www.reb.gov.rw/home" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Logos/nesalogo.png" alt="NESA"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">NESA</span>
+        <span class="ag-name">National Examination and School Inspection Authority</span>
+        <a href="https://www.nesa.gov.rw/" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Logos/RTBLogo.jpeg" alt="RTB"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">RTB</span>
+        <span class="ag-name">Rwanda TVET Board</span>
+        <a href="http://www.rtb.gov.rw" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/mineduc/resources/public/images/UR_LOGO.png" alt="UR"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">UR</span>
+        <span class="ag-name">University of Rwanda</span>
+        <a href="#" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/mineduc/resources/public/images/RPolytechnic_Logo.png" alt="RP"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">RP</span>
+        <span class="ag-name">Rwanda Polytechnic</span>
+        <a href="http://www.rp.ac.rw" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/gov/resources/public/images/Coat_04.png" alt="HEC"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">HEC</span>
+        <span class="ag-name">Higher Education Council</span>
+        <a href="https://hec.gov.rw" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="agency-card">
+        <div class="ag-logo">
+          <img src="https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Logos/en_banner.png" alt="CNRU"/>
+        </div>
+        <hr/>
+        <span class="ag-abbr">CNRU</span>
+        <span class="ag-name">Rwanda National Commission for UNESCO</span>
+        <a href="http://www.unesco.rw/" target="_blank" class="ag-link">Visit <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     CONNECT WITH US
+=========================== -->
+<!-- ===========================
+     CONNECT WITH US + MAP
+=========================== -->
+<section class="connect" id="contact">
+  <div class="connect-wrapper">
+
+    <!-- LEFT: Contact info & links -->
+    <div class="connect-panel">
+      <div>
+        <h2>Connect with Us</h2>
+        <p>Reach out to the Ministry of Education for any inquiries, feedback, or partnership.</p>
+      </div>
+
+      <div class="connect-info">
+        <a href="tel:2028">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <strong style="display:block;color:#fff;font-size:14px;">Hotline</strong>
+            <span>2028</span>
+          </div>
+        </a>
+        <a href="mailto:info@mineduc.gov.rw">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong style="display:block;color:#fff;font-size:14px;">Email</strong>
+            <span>info@mineduc.gov.rw</span>
+          </div>
+        </a>
+        <a href="#">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong style="display:block;color:#fff;font-size:14px;">Location</strong>
+            <span>KG 622 St, Kigali, Rwanda</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="connect-links">
+        <a href="#" class="btn-gold"><i class="fas fa-arrow-right"></i> Contact Us</a>
+        <a href="https://mail.mineduc.gov.rw/owa/auth/logon.aspx" target="_blank">
+          <i class="fas fa-inbox"></i> Check Mail
+        </a>
+        <a href="https://selfservice.mifotra.gov.rw/" target="_blank">
+          <i class="fas fa-user-cog"></i> IPPIS Self-Service Portal
+        </a>
+        <a href="https://e-recruitment.mifotra.gov.rw/#/e-recruitment" target="_blank">
+          <i class="fas fa-briefcase"></i> IPPIS E-recruitment Portal
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Google Map -->
+    <div class="connect-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.4906473498736!2d30.06115!3d-1.9444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca6f4248b5b6b%3A0x6b9f7e1b6e1b1b1b!2sMinistry%20of%20Education%20Rwanda!5e0!3m2!1sen!2srw!4v1700000000000!5m2!1sen!2srw"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+<!-- ===========================
+     FOOTER
+=========================== -->
+<footer class="site-footer">
+  <div class="footer-bottom">
+    <span>© 2026 Government of the Republic of Rwanda</span>
+    <a href="#" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+      <i class="fas fa-arrow-up"></i> Back to top
+    </a>
+  </div>
+</footer>
+
+
+<!-- ===========================
+     SCRIPTS
+=========================== -->
+<script>
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+
+  // Search toggle
+  const searchToggle = document.getElementById('searchToggle');
+  const searchBar    = document.getElementById('searchBar');
+  searchToggle.addEventListener('click', () => searchBar.classList.toggle('open'));
+
+  // Sticky header shrink
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('shrunk', window.scrollY > 80);
+  });
+
+  <!-- ===========================
+     MINEDUC LOCATION MAP
+=========================== -->
+<section class="map-section" id="map">
+  <div class="container">
+    <h2 class="sec-title center">Find Us</h2>
+
+    <div class="map-wrapper">
+      <iframe 
+        img src="https://www.google.com/maps/vt?pb=!1m5!1m4!1i16!2i38243!3i33120!4i256!2m3!1e0!2sm!3i768532310!2m3!1e2!2sspotlit!5i1!3m13!2sen!3sRW!5e289!12m5!1e68!2m2!1sset!2sRoadmap!4e2!12m3!1e37!2m1!1ssmartmaps!4e0!5m1!1e3!23i47083502!27m15!299174093m14!14m13!1m8!1m2!1y1863547674862980143!2y15069217680532764468!2s%2Fg%2F11b6vc6_15!4m2!1x4275597458!2x300797792!15sgcid%3Aministry_of_education!2b0!3b0!6b0!8b0&key=AIzaSyCmL18misQw9KdwqGaw3zHkitj8vG6QF2Y&token=29844"
+        width="100%" 
+        height="420" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+</script>
+
+</body>
+</html>
